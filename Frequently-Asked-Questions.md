@@ -1,4 +1,3 @@
-## Frequently Asked Questions
 
 **My computer does not detect my radio when I plug it in via USB. What should I do?**
 
