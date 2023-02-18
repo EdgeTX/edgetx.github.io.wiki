@@ -85,7 +85,7 @@ On the SD Card Content screen, verify the Firmware version and Radio model are s
 
 At this point, you now have the EdgeTX Bootloader, Firmware and the SD card contents installed. The last step is to convert your models over from OpenTX and put them on the radio. You can now close EdgeTX Buddy.
 
-## Convert your models from OpenTX to EdgeTX
+## Converting your models from OpenTX to EdgeTX
 
 Open EdgeTX Companion. If you have not already done so, create a radio profile for your radio and make sure that it is selected as active.
 
