@@ -102,7 +102,7 @@ The models and settings will be written to the radio.  A message will be display
 <p align="center">
 <a href="url"><img src="https://github.com/EdgeTX/edgetx.github.io/blob/master/images/update13.png" align="center">
 
-## Congratulations, you have now successfully updated to EdgeTX!
+**Congratulations, you have now successfully updated to EdgeTX!**
 
 All of your models have been updated to the EdgeTX .yml format and you have the EdgeTX sound pack installed. You are now ready to use EdgeTX.
 
