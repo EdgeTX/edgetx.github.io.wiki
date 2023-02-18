@@ -1,62 +1,112 @@
+# Update from OpenTX to EdgeTX
+
+In order to update from OpenTX to EdgeTX you will need to have both OpenTX & EdgeTX Companion installed on your computer.  You can download OpenTX Companion from: [https://downloads.open-tx.org/2.3/release/companion/](https://downloads.open-tx.org/2.3/release/companion/). You can download EdgeTX Companion from: [https://github.com/EdgeTX/edgetx/releases](https://github.com/EdgeTX/edgetx/releases) (File name: edgetx-cpn-\[operation system]-\[version].zip)
+
+Turn on your radio, navigate to **Radio Settings**, **Hardware** and scroll down to the bottom of the screen and select **EEPROM backup**. If you do not have this option, then your radio does not store your data in EEPROM and this step can be skipped.&#x20;
+
 <p align="center">
-<a href="url"><img src="https://github.com/EdgeTX/edgetx.github.io/blob/master/images/edgetx-v2.png" align="center" height="150" width="150" ></a>
+<a href="url"><img src="https://github.com/EdgeTX/edgetx.github.io/blob/master/images/update14.png" align="center">
 
-# EdgeTX Installation with the Bootloader
+With your radio powered on, plug your radio into your computer via USB. When prompted by your radio for the USB mode, select **USB Storage**.&#x20;
 
-_Note: Before you update to EdgeTX, it is highly recommended that you **backup your current firmware and SD card contents in case you need to roll back** to your previous version for some reason. Additionally, **you will need your MODEL, RADIO folders if you want to convert your existing models** created in OpenTX to work with EdgeTX. Also, if you have added custom sounds, model images widgets or Lua scripts to your radio, you will also need your SOUNDS, WIDGETS, and SCRIPTS folders._
+With your computer, copy the entire contents of your SD card to a safe place on your Computer. If you ever decide to go back to OpenTX you can use these files again. If you backed up your EEPROM in the step above, check the EEPROM folder to make sure that there is a recent backup file in there.
+
+Start OpenTX Companion.&#x20;
+
+Select the **Backup radio to file** icon from the left side of the screen as shown below. Select a saving location (desktop is fine) and give it a descriptive name.
+
+<p align="center">
+<a href="url"><img src="https://github.com/EdgeTX/edgetx.github.io/blob/master/images/update1.png" align="center">
+
+After the file has been saved, close OpenTX Companion. Unplug the radio from the computer and power it off.
+
+With the radio powered off, plug your radio into your computer via USB. This will connect your radio to the computer via DFU mode.&#x20;
+
+_**On the Jumper T-Pro, you have to plug in the radio while pressing the Boot0 button to enter DFU mode.**_
+
+Go to this website: [https://buddy.edgetx.org/](https://buddy.edgetx.org/)
+
+Select the **Firmware version** and **Radio model** - then **Flash via USB**.
+
+<p align="center">
+<a href="url"><img src="https://github.com/EdgeTX/edgetx.github.io/blob/master/images/update2.png" align="center">
+
+On the next screen, select the **SMT32 Bootloader** device and click **Next**.
+
+<p align="center">
+<a href="url"><img src="https://github.com/EdgeTX/edgetx.github.io/blob/master/images/update3.png" align="center">
+
+If the **SMT32 Bootloader** device is not present, then select **Add New Device**. From the pop up window, select **SMT32 Bootloader** and click **Connect.**
+
+<p align="center">
+<a href="url"><img src="https://github.com/EdgeTX/edgetx.github.io/blob/master/images/update4.png" align="center">
+
+After selecting the **SMT32 Bootloader** device and clicking **Next,** you will be presented with a confirmation screen to verify your settings. Once you have verified everything is correct (Version, Radio, and device) click the **Start Flashing** button.
+
+<p align="center">
+<a href="url"><img src="https://github.com/EdgeTX/edgetx.github.io/blob/master/images/update5.png" align="center">
+
+EdgeTX buddy will now start the flashing sequence. A progress screen will be displayed to show you the progress.
+
+<p align="center">
+<a href="url"><img src="https://github.com/EdgeTX/edgetx.github.io/blob/master/images/update6.png" align="center">
+
+Once the flashing is complete, select the **setup your SD Card** link from the completion screen which will take you to the SD Card content screen.&#x20;
+
+At this point, the EdgeTX bootloader and firmware have been installed on your radio. The next step is to install the SD Card contents.
+
+<p align="center">
+<a href="url"><img src="https://github.com/EdgeTX/edgetx.github.io/blob/master/images/update7.png" align="center">
+
+Unplug the radio from the computer and power it on. You should see the EdgeTX Splash screen on the radio, but you will still hear "Welcome to OpenTX". This is normal - we will install the EdgeTX sound pack with the SD card contents next.
+
+With the radio turned on, plug it in to your PC via USB and select **USB Storage** when the option is displayed on the radio. Click on the **Select SD Card** option and then navigate to your EdgeTX SD card.&#x20;
+
+<p align="center">
+<a href="url"><img src="https://github.com/EdgeTX/edgetx.github.io/blob/master/images/update8.png" align="center">
+
+The EdgeTX SD Card will be mounted as a USB Drive on your computer. Select the USB Drive (notice the OpenTX files are still in there - that is the correct one.) and then click on **Select folder.**
+
+<p align="center">
+<a href="url"><img src="https://github.com/EdgeTX/edgetx.github.io/blob/master/images/update9.png" align="center">
+
+**_Your PC may ask you to give EdgeTX buddy permission to your SD card contents.  This is normal and required for buddy to be able to modify the files on the SD Card._**
+
+On the SD Card Content screen, verify the Firmware version and Radio model are still correct, then select the desired language for the sound pack. Click on **Apply Changes.** A status window will pop up and show you the installation progress. Once the installation of the files is complete, the status window will close.
+
+<p align="center">
+<a href="url"><img src="https://github.com/EdgeTX/edgetx.github.io/blob/master/images/update10.png" align="center">
+
+At this point, you now have the EdgeTX Bootloader, Firmware and the SD card contents installed. The last step is to convert your models over from OpenTX and put them on the radio. You can now close EdgeTX Buddy.
+
+Open EdgeTX Companion. If you have not already done so, create a radio profile for your radio and make sure that it is selected as active.
+
+In the upper left corner of Companion, select **File**, then **Open**, then select the OpenTX Backup file that you made at the very beginning. A warning message will be displayed. Click **OK**.
+
+<p align="center">
+<a href="url"><img src="https://github.com/EdgeTX/edgetx.github.io/blob/master/images/update11.png" align="center">
+
+You will then see all your models from OpenTX in EdgeTX Companion. Click on the **Write models and Settings to Radio** button. It will warn you that it will overwrite all the models on your radio.  Click **Yes.**&#x20;
+
+<p align="center">
+<a href="url"><img src="https://github.com/EdgeTX/edgetx.github.io/blob/master/images/update12.png" align="center">
+
+The models and settings will be written to the radio.  A message will be displayed when complete.  Click on **OK**. Unplug your radio from the USB port and close EdgeTX Companion.
+
+<p align="center">
+<a href="url"><img src="https://github.com/EdgeTX/edgetx.github.io/blob/master/images/update13.png" align="center">
+
+### Congratulations, you have now successfully updated to EdgeTX!
+
+All of your models have been updated to the EdgeTX .yml format and you have the EdgeTX sound pack installed. You are now ready to use EdgeTX.
+
 
 _Unfortunately, it is not possible to copy over the setup for your widgets from OpenTX. They will have to be set up again manually in EdgeTX._
 
-## SD Card Preparation
-1. Download and extract the EdgeTX SD card content for your radio type to your computer. The SD card contents can be found here: https://github.com/EdgeTX/edgetx-sdcard/releases
-
-> The list below shows which .zip file to use for different radio types:
-
-> * horus.zip (480x272 Horizontal Color Screen) - TX16s, T16, Horus x10s,Horus x12s, Most color screen radios...
-
-> * nv14.zip - FlySky Nirvana NV14
-
-> * taranis-x7.zip (128x64 BW Screens) -T-Lite, QX7, X9 Lite, X-Lite, X-Lite Pro
-
-> * taranis-x9.zip (212x64 BW Screens) - X9D, X9D Plus, X9D Plus 2019
-
-2. Delete everything from your SD card and copy the contents of the unzipped folder to your blank SD card.  (If you did a format ensure it is set to fat32)
-
-_Note: To import your models from OpenTX, copy your MODELS and RADIO folders along with their COMPLETE contents from your OpenTX SD Card to your new EdgeTX SD Card. Now is also the time to copy over any custom sounds, model images, widgets or Lua scripts to their respective folders._
-
-3. Download the desired sound pack (if you didn’t transfer your existing sounds) (https://github.com/EdgeTX/edgetx-sdcard-sounds/releases), unzip and copy to the "Sounds" folder on your SD card.
-
-
-## Flashing the EdgeTX Bootloader and Firmware
-
-1. Download the current EdgeTX firmware. You can download the latest release .zip file (edgetx-firmware-vX.X.X.zip) directly from Github - https://github.com/EdgeTX/edgetx/releases/latest
-
-2. Unzip the file and save the correct .bin file (same name as your radio type) to the "Firmware" folder on the SD card for your radio.
-
-3. Turn on your radio and navigate to the SD card screen. Open the "Firmware" folder and select the EdgeTX firmware file that you just copied to your SD card. Once the file is selected, select the option to "Flash bootloader". The bootloader will be flashed to the EdgeTX bootloader.
-
-4. Exit back to the main screen and then shut off your radio.
-
-5. Boot your radio in bootloader mode (holding trim switches T4 and T1 to center while pushing the power button on). 
-
-6. You should now see the EdgeTX bootloader. Select the option "Write Firmware".  Select the EdgeTX firmware file that you saved to your SD card. Long-press to flash it.
-
-7. After the flashing is complete, select "Exit". The radio will restart and you should be greeted with "Welcome EdgeTX". 
-
-**If you did not add the RADIO and MODELS folders to your SD card for conversion**, when the radio starts with EdgeTX for the first time, you will get a STORAGE WARNING - Bad Radio Data-. Press the white circle or roller to bypass the warning. Then you will get another STORAGE WARNING - Storage Preparation. Press the white circle or roller again. Once the SD card is prepared, the calibration screen will appear. Calibrate your radio.
-
-**If you did add the RADIO and MODELS folders to your SD card for conversion** you should see a message telling you that a SD conversion is necessary. Select the white circle and it will begin converting your models. Depending on your previous radio settings the calibration screen may appear, If so, Calibrate your radio.
-
-## You are ready to start using EdgeTX!
-
-_**Note 1: The radio software may default to mode 1 stick configuration. If you have a mode 2 radio, you will most likely see a “Throttle Warning”. To fix this, go into the radio settings and change to mode 2.**_
+_Your Lua Scripts from OpenTX will still be on your SD Card. However, they may not all work with EdgeTX and may need to be re-installed to get them to work.  You can find a list of EdgeTX-compatible LUA scripts here: [https://github.com/EdgeTX/lua-scripts](https://github.com/EdgeTX/lua-scripts)_
 
 ## Installation Reference Videos
 
-[EdgeTX 2.5 means it's time to switch away from OpenTX. Here's how.](https://www.youtube.com/watch?v=shmse1VBiaA) - Joshua Bardwell
+[How to upgrade to EdgeTX (What's EdgeTX???)](https://www.youtube.com/watch?v=L-j_mJhiJp8&t=1059s) - Joshua Bardwell
 
-[EdgeTX Bootloader Masterclass • Learn How to Flash Your Radio Like the Pros](https://youtu.be/LItyAkJlcdU) - RC Video Reviews
-
-[EdgeTX • How-To Migrate from OpenTX to EdgeTX and back to OpenTX](https://www.youtube.com/watch?v=PhpDf-j_3_Q) - RC Video Reviews
-
-[EdgeTX new cutting edge firmware for OpenTX radios](https://www.youtube.com/watch?v=7prdIFzm2D0) - Joshua Bardwell
+[EdgeTX Buddy • How-to Install EdgeTX via Web Browser](https://www.youtube.com/watch?v=zvakNqu_5Ec) - RC Video Reviews
