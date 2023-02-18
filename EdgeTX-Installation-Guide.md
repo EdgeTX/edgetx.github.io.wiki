@@ -2,6 +2,8 @@
 
 In order to update from OpenTX to EdgeTX you will need to have both OpenTX & EdgeTX Companion installed on your computer.  You can download OpenTX Companion from: [https://downloads.open-tx.org/2.3/release/companion/](https://downloads.open-tx.org/2.3/release/companion/). You can download EdgeTX Companion from: [https://github.com/EdgeTX/edgetx/releases](https://github.com/EdgeTX/edgetx/releases) (File name: edgetx-cpn-\[operation system]-\[version].zip)
 
+## Backing up your models
+
 Turn on your radio, navigate to **Radio Settings**, **Hardware** and scroll down to the bottom of the screen and select **EEPROM backup**. If you do not have this option, then your radio does not store your data in EEPROM and this step can be skipped.&#x20;
 
 <p align="center">
@@ -19,6 +21,8 @@ Select the **Backup radio to file** icon from the left side of the screen as sho
 <a href="url"><img src="https://github.com/EdgeTX/edgetx.github.io/blob/master/images/update1.png" align="center">
 
 After the file has been saved, close OpenTX Companion. Unplug the radio from the computer and power it off.
+
+## Updating your radio frimware
 
 With the radio powered off, plug your radio into your computer via USB. This will connect your radio to the computer via DFU mode.&#x20;
 
@@ -52,6 +56,8 @@ EdgeTX buddy will now start the flashing sequence. A progress screen will be dis
 <a href="url"><img src="https://github.com/EdgeTX/edgetx.github.io/blob/master/images/update6.png" align="center">
 
 Once the flashing is complete, select the **setup your SD Card** link from the completion screen which will take you to the SD Card content screen.&#x20;
+
+## Setting up your SD Card
 
 At this point, the EdgeTX bootloader and firmware have been installed on your radio. The next step is to install the SD Card contents.
 
@@ -96,7 +102,7 @@ The models and settings will be written to the radio.  A message will be display
 <p align="center">
 <a href="url"><img src="https://github.com/EdgeTX/edgetx.github.io/blob/master/images/update13.png" align="center">
 
-### Congratulations, you have now successfully updated to EdgeTX!
+## Congratulations, you have now successfully updated to EdgeTX!
 
 All of your models have been updated to the EdgeTX .yml format and you have the EdgeTX sound pack installed. You are now ready to use EdgeTX.
 
