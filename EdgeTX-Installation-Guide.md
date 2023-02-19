@@ -40,7 +40,7 @@ On the next screen, select the **SMT32 Bootloader** device and click **Next**.
 <p align="center">
 <a href="url"><img src="https://github.com/EdgeTX/edgetx.github.io/blob/master/images/update3.png" align="center" width="800">
 
-If the **SMT32 Bootloader** device is not present, then select **Add New Device**. From the pop up window, select **SMT32 Bootloader** and click **Connect.**
+If the **STM32 Bootloader** device is not present, then select **Add New Device**. From the pop up window, select **SMT32 Bootloader** and click **Connect.**
 
 <p align="center">
 <a href="url"><img src="https://github.com/EdgeTX/edgetx.github.io/blob/master/images/update4.png" align="center" width="800">
