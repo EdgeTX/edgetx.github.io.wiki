@@ -1,0 +1,1 @@
+Installation guide is now [part of the EdgeTX User Manual](https://edgetx.gitbook.io/edgetx-user-manual/edgetx-user-manual/installing-and-updating-edgetx).
